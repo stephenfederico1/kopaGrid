@@ -41,7 +41,7 @@ Soroban, not by an operator.
 
 ## Table of contents
 
-- [Overview](#overview)
+- [About KopaGrid](#about-kopagrid)
 - [Project status](#project-status)
 - [What is in v0.1.0](#what-is-in-v010)
 - [Architecture](#architecture)
@@ -61,22 +61,66 @@ Soroban, not by an operator.
 
 ---
 
-## Overview
+## About KopaGrid
+
+**KopaGrid is open-source infrastructure for cooperatives that want to manage
+shared money together — without handing custody to a single treasurer or a
+platform operator.**
+
+### The problem
 
 Community cooperatives often manage shared money through a single treasurer,
-spreadsheets, and informal approvals. That model is hard to audit and easy to
-capture. KopaGrid moves the rules that matter — who is a member, who may approve
-a payment, and when a request becomes payable — into Soroban smart contracts on
-Stellar, while keeping day-to-day records in a familiar relational database.
+spreadsheets, and informal approvals. That model is hard to audit, hard to
+insure, and easy to capture. Members cannot easily verify who approved a
+payment, whether the treasury actually holds the funds, or whether a financing
+request followed the agreed rules.
 
-The platform is **multi-cooperative by design**. Each cooperative gets its own
-independent contract set, so treasury balances, approvers, and proposals are
-isolated by contract address. A shared backend mirrors on-chain state for fast
-reads and operational workflows, but it never holds signing keys and cannot
-bypass contract governance.
+### The approach
 
-KopaGrid is built for the first users of community finance: savings groups,
-market cooperatives, agricultural collectives, and neighbourhood associations.
+KopaGrid moves the rules that matter — who is a member, who may approve a
+payment, and when a request becomes payable — into Soroban smart contracts on
+Stellar. Day-to-day records remain in a familiar relational database, but the
+database is a mirror, not the authority.
+
+- **Membership** is a contract, not an admin panel.
+- **Treasury spending** requires an on-chain threshold of approver signatures.
+- **Financing requests** follow an explicit state machine and cannot skip steps.
+- **The backend** indexes and serves data; it holds no keys and cannot approve.
+
+### Who it is for
+
+KopaGrid is designed with and for the first users of community finance:
+
+- Savings groups and rotating credit associations
+- Market and vendor cooperatives
+- Agricultural collectives and input-buying groups
+- Neighbourhood associations and mutual-aid funds
+- Diaspora and community investment clubs
+
+### What v0.1.0 provides
+
+- Three independent Soroban contracts per cooperative: membership, treasury,
+  and financing.
+- A USDC treasury that validates and pins one approved token contract address.
+- Multi-approval governance enforced on-chain, with real SEP-41 transfers.
+- A Rust/Axum API and PostgreSQL schema for cooperative records and mirrored
+  on-chain state.
+- Local Quickstart and Testnet deployment tooling.
+
+### Why Stellar
+
+Stellar offers fast finality, low transaction fees, and native access to USDC
+through the Stellar Asset Contract. Soroban adds programmable authorization and
+state transitions without giving up those properties. That combination fits
+small, frequent cooperative transactions better than high-fee general-purpose
+networks.
+
+### What it is not
+
+KopaGrid v0.1.0 is **not** an audited lending system, a custody provider, or a
+production wallet. It does not include a frontend application, an indexer, or
+authentication for the API. Financing disbursement from the treasury is the next
+milestone. Do not use it with real funds.
 
 ### Design principles
 
