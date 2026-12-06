@@ -1,0 +1,32 @@
+name: kopagrid
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kopagrid
+      POSTGRES_PASSWORD: kopagrid
+      POSTGRES_DB: kopagrid
+    ports:
+      - "5432:5432"
+    volumes:
+      - kopagrid_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kopagrid -d kopagrid"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Local Stellar network with Horizon, Friendbot and Stellar RPC.
+  # Horizon/Friendbot: http://localhost:8000
+  # Stellar RPC:      http://localhost:8000/rpc
+  # This container is intentionally ephemeral; recreate it to reset the network.
+  stellar:
+    image: stellar/quickstart:latest
+    command: ["--local", "--limits", "testnet"]
+    ports:
+      - "8000:8000"
+
+volumes:
+  kopagrid_pgdata:
