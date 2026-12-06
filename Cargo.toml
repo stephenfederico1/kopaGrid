@@ -5,6 +5,7 @@ members = [
     "contracts/membership",
     "contracts/treasury",
     "contracts/financing",
+    "backend",
 ]
 
 [workspace.package]
