@@ -1,0 +1,12 @@
+[package]
+name = "kopa-shared"
+description = "Shared contract types for the KopaGrid Soroban contracts."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+soroban-sdk = { workspace = true }

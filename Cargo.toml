@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = [
+    "contracts/shared",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.93.0"
+license = "Apache-2.0"
+authors = ["KopaGrid contributors"]
+repository = "https://github.com/stephenfederico1/kopaGrid"
+
+[workspace.dependencies]
+soroban-sdk = { version = "=29.0.1" }
+kopa-shared = { path = "contracts/shared" }
+
+# Soroban / Stellar recommended release profile for contract WASM.
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
